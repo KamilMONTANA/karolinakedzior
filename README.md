@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Karolina Kędzior - Warsztaty i Terapia dla Dzieci
 
-## Getting Started
+Profesjonalna strona internetowa dla Pani Karoliny Kędzior, oferująca warsztaty i terapię dla dzieci.
 
-First, run the development server:
+## Technologie
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+*   **Next.js 16**: Framework React do budowy aplikacji webowych.
+*   **Tailwind CSS v4**: Nowoczesny framework CSS do stylizacji.
+*   **GSAP**: Biblioteka do zaawansowanych animacji.
+*   **Geist Font**: Nowoczesna typografia.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Uruchomienie projektu
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1.  Zainstaluj zależności:
+    ```bash
+    npm install
+    ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2.  Uruchom serwer deweloperski:
+    ```bash
+    npm run dev
+    ```
 
-## Learn More
+3.  Otwórz [http://localhost:3000](http://localhost:3000) w przeglądarce.
 
-To learn more about Next.js, take a look at the following resources:
+## Struktura projektu
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+*   `src/app`: Główny katalog aplikacji (Next.js App Router).
+*   `src/components`: Komponenty React (Hero, About, Workshops, Methodology, Contact, Navbar, Footer).
+*   `src/app/globals.css`: Globalne style i konfiguracja Tailwind v4.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Integracja z CMS (Strapi)
 
-## Deploy on Vercel
+Projekt posiada zintegrowany system CMS Strapi w katalogu `cms`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Uruchomienie Strapi
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1.  Otwórz nowy terminal.
+2.  Przejdź do katalogu cms:
+    ```bash
+    cd cms
+    ```
+3.  Uruchom serwer deweloperski:
+    ```bash
+    npm run develop
+    ```
+4.  Otwórz panel administratora pod adresem [http://localhost:1337/admin](http://localhost:1337/admin).
+5.  Utwórz pierwsze konto administratora.
+
+### Konfiguracja Treści
+
+1.  W panelu Strapi przejdź do **Content Manager**.
+2.  Dodaj nowe wpisy w kolekcji **Workshop** (Warsztaty).
+    *   Wypełnij pola: Title, Description, Icon (np. emoji), Color (np. `bg-primary`).
+    *   **Ważne:** Pamiętaj o opublikowaniu wpisu (przycisk **Publish**).
+
+### Uprawnienia API
+
+Aby strona mogła pobierać dane, musisz udostępnić API publicznie:
+1.  Przejdź do **Settings** > **Users & Permissions Plugin** > **Roles**.
+2.  Wybierz rolę **Public**.
+3.  W sekcji **Workshop**, zaznacz `find` oraz `findOne`.
+4.  Zapisz zmiany (**Save**).
+
+Teraz strona automatycznie pobierze dodane warsztaty! Jeśli nie dodasz żadnych, wyświetlą się domyślne.
+
+## Dostępność (Accessibility)
+
+Strona została zaprojektowana z myślą o dostępności:
+*   Odpowiedni kontrast kolorów.
+*   Semantyczne znaczniki HTML.
+*   Obsługa klawiatury.
+*   Teksty alternatywne dla obrazów.

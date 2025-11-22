@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  /* Base Colors - Warm & Friendly */
+  --background: #FFFBF5;
+  /* Very light warm cream - NOT gray */
+  --foreground: #2D3748;
+  /* Soft dark blue-gray - softer than black */
+
+  /* Vibrant & Joyful Palette - High Contrast */
+  --color-primary: #0F766E;
+  /* Teal-700 - Deep, visible teal */
+  --color-secondary: #F59E0B;
+  /* Amber-500 - Warmth & Energy */
+  --color-accent: #E11D48;
+  /* Rose-600 - Stronger playful accent */
+  --color-highlight: #0891B2;
+  /* Cyan-600 - Darker, readable highlight */
+
+  --color-surface: #FFFFFF;
+  --color-surface-glass: rgba(255, 255, 255, 0.85);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-highlight: var(--color-highlight);
+
+  --color-surface: var(--color-surface);
+  --color-surface-glass: var(--color-surface-glass);
+
+  --font-sans: var(--font-geist-sans);
+  --font-heading: var(--font-playfair);
+  /* Changed to Playfair Display */
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+/* Custom Utilities */
+.glass {
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Shine Effect for Buttons */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-25deg);
+  transition: all 0.5s;
+}
+
+.btn-shine:hover::after {
+  left: 100%;
+  transition: 0.7s ease-in-out;
+}
+
+/* Infinite Scroll Animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 40s linear infinite;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}

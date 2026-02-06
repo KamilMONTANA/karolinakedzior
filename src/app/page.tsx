@@ -1,18 +1,26 @@
+import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Workshops from "@/components/Workshops";
+import ValuesMarquee from "@/components/ValuesMarquee";
+
 import Methodology from "@/components/Methodology";
-import Contact from "@/components/Contact";
-import Testimonials from "@/components/Testimonials";
+import Workshops from "@/components/Workshops";
+import Safety from "@/components/Safety";
+import News from "@/components/News";
+import Partners from "@/components/Partners";
+const Contact = dynamic(() => import("@/components/Contact"));
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Testimonials />
+      <ValuesMarquee />
       <About />
-      <Workshops />
       <Methodology />
+      <Workshops />
+      <Safety />
+      <Partners />
+      <News />
       <Contact />
     </>
   );

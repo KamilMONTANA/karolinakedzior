@@ -25,7 +25,7 @@ const testimonials = [
     {
         name: "Katarzyna Zielińska",
         role: "Mama Mai",
-        text: "Warsztaty sensoryczne to strzał w dziesiątkę! Maja jest zachwycona, a my widzimy, jak bardzo się rozwija.",
+        text: "Warsztaty sensoryczne to strzał w dziesiątkę! Maja jest zachwycona, a we widzimy, jak bardzo się rozwija.",
         avatar: "K",
         stars: 5
     },
@@ -46,78 +46,89 @@ const StarIcon = () => (
 
 export default function Testimonials() {
     return (
-        <section className="py-16 bg-background overflow-hidden relative">
-            {/* Gradient overlays for smooth fade effect on edges */}
-            <div className="absolute top-0 left-0 w-24 md:w-48 h-full bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-            <div className="absolute top-0 right-0 w-24 md:w-48 h-full bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+        <section className="py-24 bg-background overflow-hidden relative">
+            <div className="container mx-auto px-6 mb-16 relative z-10 text-center">
+                <h2 className="text-3xl lg:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">
+                    Głos <span className="text-primary italic">Rodziców</span>
+                </h2>
+                <p className="text-gray-700 text-base lg:text-lg leading-relaxed max-w-xl mx-auto font-medium">
+                    Zaufanie to fundament naszej pracy. Zobacz, jak oceniani są nasi specjaliści.
+                </p>
+            </div>
 
-            {/* Container with w-max to fit content exactly */}
-            <div className="flex w-max animate-scroll hover:[animation-play-state:paused]">
+            <div className="relative">
+                {/* Gradient overlays for smooth fade effect on edges */}
+                <div className="absolute top-0 left-0 w-24 md:w-48 h-full bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+                <div className="absolute top-0 right-0 w-24 md:w-48 h-full bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-                {/* First Set of Cards */}
-                <div className="flex gap-8 px-4">
-                    {testimonials.map((item, index) => (
-                        <div
-                            key={`t1-${index}`}
-                            className="w-[400px] flex-shrink-0 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 relative group"
-                        >
-                            <div className="absolute top-4 right-6 text-6xl text-primary/5 font-serif leading-none select-none">"</div>
+                {/* Container with w-max to fit content exactly */}
+                <div className="flex w-max animate-scroll hover:[animation-play-state:paused]">
 
-                            <div className="flex gap-1 mb-4">
-                                {[...Array(item.stars)].map((_, i) => (
-                                    <StarIcon key={i} />
-                                ))}
-                            </div>
+                    {/* First Set of Cards */}
+                    <div className="flex gap-8 px-4">
+                        {testimonials.map((item, index) => (
+                            <div
+                                key={`t1-${index}`}
+                                className="w-[400px] flex-shrink-0 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 relative group"
+                            >
+                                <div className="absolute top-4 right-6 text-6xl text-primary/5 font-serif leading-none select-none">"</div>
 
-                            <p className="text-gray-600 leading-relaxed mb-6 relative z-10">
-                                {item.text}
-                            </p>
-
-                            <div className="flex items-center gap-4 pt-4 border-t border-gray-50">
-                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center text-primary font-bold text-sm">
-                                    {item.avatar}
+                                <div className="flex gap-1 mb-4">
+                                    {[...Array(item.stars)].map((_, i) => (
+                                        <StarIcon key={i} />
+                                    ))}
                                 </div>
-                                <div>
-                                    <h4 className="font-bold text-foreground text-sm">{item.name}</h4>
-                                    <p className="text-xs text-gray-400">{item.role}</p>
+
+                                <p className="text-gray-600 leading-relaxed mb-6 relative z-10">
+                                    {item.text}
+                                </p>
+
+                                <div className="flex items-center gap-4 pt-4 border-t border-gray-50">
+                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center text-primary font-bold text-sm">
+                                        {item.avatar}
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-foreground text-sm">{item.name}</h4>
+                                        <p className="text-xs text-gray-400">{item.role}</p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    ))}
+                        ))}
+                    </div>
+
+                    {/* Second Set of Cards (Duplicate) */}
+                    <div className="flex gap-8 px-4">
+                        {testimonials.map((item, index) => (
+                            <div
+                                key={`t2-${index}`}
+                                className="w-[400px] flex-shrink-0 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 relative group"
+                            >
+                                <div className="absolute top-4 right-6 text-6xl text-primary/5 font-serif leading-none select-none">"</div>
+
+                                <div className="flex gap-1 mb-4">
+                                    {[...Array(item.stars)].map((_, i) => (
+                                        <StarIcon key={i} />
+                                    ))}
+                                </div>
+
+                                <p className="text-gray-600 leading-relaxed mb-6 relative z-10">
+                                    {item.text}
+                                </p>
+
+                                <div className="flex items-center gap-4 pt-4 border-t border-gray-50">
+                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center text-primary font-bold text-sm">
+                                        {item.avatar}
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-foreground text-sm">{item.name}</h4>
+                                        <p className="text-xs text-gray-400">{item.role}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
                 </div>
-
-                {/* Second Set of Cards (Duplicate) */}
-                <div className="flex gap-8 px-4">
-                    {testimonials.map((item, index) => (
-                        <div
-                            key={`t2-${index}`}
-                            className="w-[400px] flex-shrink-0 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 relative group"
-                        >
-                            <div className="absolute top-4 right-6 text-6xl text-primary/5 font-serif leading-none select-none">"</div>
-
-                            <div className="flex gap-1 mb-4">
-                                {[...Array(item.stars)].map((_, i) => (
-                                    <StarIcon key={i} />
-                                ))}
-                            </div>
-
-                            <p className="text-gray-600 leading-relaxed mb-6 relative z-10">
-                                {item.text}
-                            </p>
-
-                            <div className="flex items-center gap-4 pt-4 border-t border-gray-50">
-                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center text-primary font-bold text-sm">
-                                    {item.avatar}
-                                </div>
-                                <div>
-                                    <h4 className="font-bold text-foreground text-sm">{item.name}</h4>
-                                    <p className="text-xs text-gray-400">{item.role}</p>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-
             </div>
         </section>
     );

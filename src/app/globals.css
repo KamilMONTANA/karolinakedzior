@@ -4,8 +4,9 @@
   /* Base Colors - Warm & Friendly */
   --background: #FFFBF5;
   /* Very light warm cream - NOT gray */
-  --foreground: #2D3748;
-  /* Soft dark blue-gray - softer than black */
+  /* Vibrant & Joyful Palette - High Contrast */
+  --foreground: #1A202C;
+  /* Darker gray for better text contrast */
 
   /* Vibrant & Joyful Palette - High Contrast */
   --color-primary: #0F766E;
@@ -33,10 +34,10 @@
   --color-surface: var(--color-surface);
   --color-surface-glass: var(--color-surface-glass);
 
-  --font-sans: var(--font-geist-sans);
-  --font-heading: var(--font-playfair);
-  /* Changed to Playfair Display */
-  --font-mono: var(--font-geist-mono);
+  /* Updated to Montserrat */
+  --font-sans: var(--font-montserrat);
+  --font-heading: var(--font-montserrat);
+  --font-mono: monospace;
 }
 
 html {
@@ -57,6 +58,8 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading), sans-serif;
+  font-weight: 700;
+  /* Ensure headings are bold */
 }
 
 /* Custom Utilities */
@@ -107,10 +110,181 @@ h6 {
   }
 }
 
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
+}
+
+@keyframes soft-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.1;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 0.25;
+  }
+}
+
+@keyframes aura-expand {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-slow {
+  animation: soft-pulse 4s ease-in-out infinite;
+}
+
+.animate-aura {
+  animation: aura-expand 3s ease-out infinite;
+}
+
 .animate-scroll {
   animation: scroll 40s linear infinite;
 }
 
-.animate-scroll:hover {
-  animation-play-state: paused;
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Accessibility Overrides */
+:root {
+  --accessibility-font-size: 100%;
+}
+
+html {
+  font-size: var(--accessibility-font-size);
+}
+
+/* High Contrast Mode */
+/* High Contrast Mode */
+.high-contrast {
+  --background: #000000 !important;
+  --foreground: #FFFFFF !important;
+  --color-primary: #FFFF00 !important;
+  --color-secondary: #00FFFF !important;
+  --color-accent: #FF00FF !important;
+  --color-surface: #000000 !important;
+  --color-surface-glass: #000000 !important;
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+.high-contrast h1,
+.high-contrast h2,
+.high-contrast h3,
+.high-contrast h4,
+.high-contrast h5,
+.high-contrast h6,
+.high-contrast p,
+.high-contrast span,
+.high-contrast li,
+.high-contrast div:not(.accessibility-panel) {
+  background-color: transparent !important;
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+.high-contrast section,
+.high-contrast footer,
+.high-contrast header,
+.high-contrast nav,
+.high-contrast article,
+.high-contrast .news-card,
+.high-contrast .contact-card,
+.high-contrast #safety .bg-white,
+.high-contrast #workshops [role="tabpanel"],
+.high-contrast #workshops .bg-white {
+  background-color: #000000 !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.high-contrast a,
+.high-contrast button {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border: 2px solid #FFFF00 !important;
+  text-decoration: underline !important;
+}
+
+.high-contrast img {
+  filter: contrast(150%) brightness(120%) !important;
+}
+
+/* Hide Decorative Elements in High Contrast */
+.high-contrast .contact-bg-shape-1,
+.high-contrast .contact-bg-shape-2,
+.high-contrast .safety-decor-left,
+.high-contrast .safety-decor-right,
+.high-contrast .about-decor,
+.high-contrast [class*="bg-primary/5"],
+.high-contrast [class*="bg-secondary/5"],
+.high-contrast [class*="-bg-shape-"],
+.high-contrast [class*="decor"] {
+  display: none !important;
+}
+
+/* Grayscale Mode */
+.grayscale-mode {
+  filter: grayscale(100%) !important;
+}
+
+/* Dyslexic Font */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/opendyslexic@1.0.3/dist/OpenDyslexic-Regular.otf') format('opentype');
+  font-display: swap;
+}
+
+.dyslexic-font {
+  --font-sans: 'OpenDyslexic', sans-serif !important;
+  --font-heading: 'OpenDyslexic', sans-serif !important;
+}
+
+/* Underline Links */
+.underline-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+/* Large Cursor */
+.large-cursor {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='black' stroke='white' stroke-width='1.5'%3E%3Cpath d='M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z'/%3E%3C/svg%3E"), auto !important;
+}
+
+.large-cursor a,
+.large-cursor button {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='black' stroke='white' stroke-width='1.5'%3E%3Cpath d='M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z'/%3E%3C/svg%3E"), pointer !important;
 }
